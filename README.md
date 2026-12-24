@@ -33,6 +33,13 @@ A modern, production-grade developer toolkit and command-line interface for the 
 
 ## Installation
 
+### Requirements
+
+- Python **3.10 – 3.13**
+- Runtime dependencies (installed automatically): `requests>=2.34.2`, `urllib3>=2.8.0`, `pydantic>=2.14.4`, `click>=8.5.1`, `rich>=15.0.0`, `python-dotenv>=1.2.4`, `beautifulsoup4>=4.15.0`
+
+See [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) for the dependency review, security floors, and upgrade notes.
+
 ### From Source (Recommended for Development)
 
 ```bash

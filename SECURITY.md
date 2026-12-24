@@ -6,8 +6,12 @@ We release security patches and updates for the following versions:
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.2.x   | :white_check_mark: |
-| < 0.2.0 | :x:                |
+| 1.x     | :white_check_mark: |
+| < 1.0.0 | :x:                |
+
+### Dependency Security
+
+Runtime dependency floors in `pyproject.toml` / `requirements.txt` are set at or above the first release that fixes every known advisory (OSV/GHSA) for each package, including the transitive `urllib3`. Dependabot proposes updates weekly and the `Security Scan` workflow runs `pip-audit` on every push, pull request, and weekly. See [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) for the current review.
 
 ---
 

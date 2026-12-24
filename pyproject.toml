@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -26,22 +26,24 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 dependencies = [
-    "requests>=2.32.3,<3.0.0",
-    "pydantic>=2.5.0,<3.0.0",
-    "click>=8.1.0,<9.0.0",
-    "rich>=13.7.0,<16.0.0",
-    "python-dotenv>=1.0.1,<2.0.0",
-    "beautifulsoup4>=4.12.0,<5.0.0",
+    "requests>=2.34.2,<3.0.0",
+    "pydantic>=2.14.4,<3.0.0",
+    "click>=8.5.1,<9.0.0",
+    "rich>=15.0.0,<16.0.0",
+    "python-dotenv>=1.2.4,<2.0.0",
+    "beautifulsoup4>=4.15.0,<5.0.0",
+    # Transitive via requests; floor enforces fixes for GHSA-8988-9cw3-xx77 / GHSA-vxq7-64xx-v4gw (2.8.0).
+    "urllib3>=2.8.0,<3.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0.0",
-    "pytest-cov>=4.1.0",
-    "pytest-mock>=3.12.0",
-    "ruff>=0.3.0",
-    "mypy>=1.8.0",
-    "types-requests>=2.31.0",
+    "pytest>=9.2.0,<10.0.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+    "ruff>=0.17.8",
+    "mypy>=2.5.0,<3.0.0",
+    "types-requests>=2.33.0.20261030",
 ]
 
 [project.scripts]

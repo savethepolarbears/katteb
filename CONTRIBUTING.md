@@ -61,6 +61,25 @@ Verify code against Bandit static security analyzer:
 bandit -r src/ -ll
 ```
 
+### 5. Dependency Audit
+Audit resolved dependencies for known vulnerabilities (mirrors the `Security Scan` workflow):
+```bash
+pip install pip-audit
+pip-audit -r requirements.txt
+```
+
+---
+
+## Updating Dependencies
+
+- Keep `pyproject.toml`, `requirements.txt`, and `requirements-dev.txt` in sync — they must declare identical specifiers.
+- Floors must be at or above the first release fixing every known advisory (check [OSV](https://osv.dev/)); upper bounds cap the next major version.
+- Read upstream release notes for breaking changes/deprecations before raising a floor, and run the suite with deprecations promoted to errors:
+  ```bash
+  pytest --no-cov -W error::DeprecationWarning -W error::PendingDeprecationWarning
+  ```
+- Record notable findings in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+
 ---
 
 ## Pull Request Guidelines
